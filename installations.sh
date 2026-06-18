@@ -18,3 +18,11 @@ sudo apt install jenkins -y
 sudo apt install docker.io -y
 
 sudo usermod -aG docker ubuntu
+
+
+# 1. Add the jenkins user to the docker group
+sudo usermod -aG docker jenkins
+
+# 2. Restart Jenkins so the group membership takes effect
+#    (most reliable way – newgrp or logout/login sometimes don't fully propagate in daemons)
+sudo systemctl restart jenkins
