@@ -15,3 +15,7 @@ if [ "$USAGE" -ge "$THRESHOLD" ]; then
 else
     echo "Disk usage is ${USAGE}%. No cleanup required."
 fi
+
+
+
+#find "$MOUNT" -type f -name "*.log" -mtime +7 -delete
